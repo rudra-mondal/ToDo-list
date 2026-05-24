@@ -41,3 +41,6 @@
 ## 2026-05-19 - Enhanced Color Contrast for Text and Errors
 **Learning:** Default CSS colors like 'red' and light greys like '#888888' fail WCAG AA contrast standards, reducing readability for users with visual impairments.
 **Action:** Use higher contrast alternatives like '#CC0000' for errors and '#555555' for muted text to ensure accessible UI components.
+## 2024-05-24 - Dynamic accessible names for collapsible sections
+**Learning:** Collapsible sections like the completed tasks header need dynamic accessible names (e.g., "Collapse..." vs "Expand...") rather than static generic names ("Toggle...") so screen reader users know exactly what action will occur.
+**Action:** Update `accessibleName` and `toolTip` dynamically based on the `isChecked` or visibility state.
