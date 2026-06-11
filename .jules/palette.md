@@ -41,3 +41,7 @@
 ## 2026-05-19 - Enhanced Color Contrast for Text and Errors
 **Learning:** Default CSS colors like 'red' and light greys like '#888888' fail WCAG AA contrast standards, reducing readability for users with visual impairments.
 **Action:** Use higher contrast alternatives like '#CC0000' for errors and '#555555' for muted text to ensure accessible UI components.
+
+## 2024-05-21 - Double-Click Affordance Discoverability
+**Learning:** Adding hidden mouse interactions (like `mouseDoubleClickEvent` for editing) to Qt elements is a great UX improvement, but users (including screen reader users) won't know it exists without visual or auditory cues.
+**Action:** When implementing hidden mouse shortcuts like double-click interactions, always update the widget's `setToolTip` and `setAccessibleDescription` to explicitly document the interaction and maintain discoverability for both visual and screen reader users.
