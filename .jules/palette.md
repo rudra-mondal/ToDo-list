@@ -41,3 +41,7 @@
 ## 2026-05-19 - Enhanced Color Contrast for Text and Errors
 **Learning:** Default CSS colors like 'red' and light greys like '#888888' fail WCAG AA contrast standards, reducing readability for users with visual impairments.
 **Action:** Use higher contrast alternatives like '#CC0000' for errors and '#555555' for muted text to ensure accessible UI components.
+
+## 2025-05-20 - Discoverability of Hidden Mouse Interactions
+**Learning:** Adding hidden mouse interactions like double-click (`mouseDoubleClickEvent`) to UI elements improves efficiency but lacks visual affordance. Users, especially those relying on screen readers or unaware of shortcuts, may not discover these interactions.
+**Action:** Always update the widget's `setToolTip` and `setAccessibleDescription` to explicitly document hidden interactions (e.g., "Double-click to edit") alongside existing actions, maintaining discoverability for visual and screen reader users.
