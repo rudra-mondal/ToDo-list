@@ -41,3 +41,7 @@
 ## 2026-05-19 - Enhanced Color Contrast for Text and Errors
 **Learning:** Default CSS colors like 'red' and light greys like '#888888' fail WCAG AA contrast standards, reducing readability for users with visual impairments.
 **Action:** Use higher contrast alternatives like '#CC0000' for errors and '#555555' for muted text to ensure accessible UI components.
+
+## 2026-06-27 - Dynamic Accessible Names for Collapsible UI Elements
+**Learning:** In PySide6/Qt UIs, when implementing collapsible sections (like the completed tasks list), setting a generic static accessible name (e.g., 'Toggle completed tasks visibility') fails to convey the current state and resulting action to screen reader users. The name must be dynamic to be clear.
+**Action:** Always dynamically update `accessibleName` and `setToolTip` on collapsible sections or toggleable components to reflect the specific action (e.g., 'Collapse...' vs 'Expand...') based on their current state.
