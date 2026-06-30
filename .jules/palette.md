@@ -41,3 +41,7 @@
 ## 2026-05-19 - Enhanced Color Contrast for Text and Errors
 **Learning:** Default CSS colors like 'red' and light greys like '#888888' fail WCAG AA contrast standards, reducing readability for users with visual impairments.
 **Action:** Use higher contrast alternatives like '#CC0000' for errors and '#555555' for muted text to ensure accessible UI components.
+
+## 2025-06-30 - Dynamic Accessible Names and Tooltips for Toggle Buttons
+**Learning:** Using generic, static accessible names like "Toggle completed tasks visibility" on collapsible sections or toggleable components leaves screen reader users and visual users (relying on tooltips) uncertain about the current state and the specific action that will occur upon interaction.
+**Action:** Dynamically update `accessibleName` and `setToolTip` on collapsible sections or toggleable components to reflect the specific action (e.g., 'Collapse...' vs 'Expand...') based on their current state, rather than using generic static names.
