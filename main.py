@@ -521,7 +521,8 @@ class MainWindow(QMainWindow):
 
     def _create_completed_section(self):
         completed_header = QPushButton("Completed 0  ⌄"); completed_header.setCheckable(True); completed_header.setChecked(True)
-        completed_header.setAccessibleName("Toggle completed tasks visibility")
+        completed_header.setAccessibleName("Collapse completed tasks")
+        completed_header.setToolTip("Collapse completed tasks")
         completed_header.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         completed_header.setCursor(Qt.CursorShape.PointingHandCursor)
         completed_header.setStyleSheet(f"QPushButton{{text-align:left;padding:8px 5px;margin-top:10px;font-size:14px;font-weight:bold;color:{PRIMARY_COLOR};border:2px solid transparent;border-radius:4px;}} QPushButton:hover{{background-color:#EEEEEE;}} QPushButton:focus{{border:2px solid #555555;}}")
@@ -568,6 +569,10 @@ class MainWindow(QMainWindow):
         symbol = "⌄" if is_checked else "⌃"
         completed_count = sum(t.completed for t in self.model.tasks)
         self.completed_header.setText(f"Completed {completed_count}  {symbol}")
+        is_checked = self.completed_header.isChecked()
+        action = "Collapse" if is_checked else "Expand"
+        self.completed_header.setAccessibleName(f"{action} completed tasks")
+        self.completed_header.setToolTip(f"{action} completed tasks")
 
     def update_ui(self):
         # --- Track Focus ---
@@ -624,8 +629,12 @@ class MainWindow(QMainWindow):
              self.completed_layout.addWidget(widget)
 
         # Update completed header text
-        symbol = "⌄" if self.completed_header.isChecked() else "⌃"
+        is_checked = self.completed_header.isChecked()
+        symbol = "⌄" if is_checked else "⌃"
         self.completed_header.setText(f"Completed {len(completed_tasks)}  {symbol}")
+        action = "Collapse" if is_checked else "Expand"
+        self.completed_header.setAccessibleName(f"{action} completed tasks")
+        self.completed_header.setToolTip(f"{action} completed tasks")
 
         # Ensure spacer is still at the very end of the main task layout
         current_spacer_item = self.task_layout.itemAt(self.task_layout.count() - 1)
