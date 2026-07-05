@@ -246,16 +246,27 @@ class TaskItemWidget(QFrame):
             self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
             self.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
             self.customContextMenuRequested.connect(self.show_context_menu)
-            self.setToolTip("Right-click or press Menu key to edit or delete")
+            self.setToolTip("Double-click or press Enter to edit, right-click to edit or delete")
             self.setAccessibleName(f"Task: {task.description}")
-            self.setAccessibleDescription("Right-click or press Menu key to edit or delete")
+            self.setAccessibleDescription("Double-click or press Enter to edit, right-click or press Menu for more options")
+
+    def mouseDoubleClickEvent(self, event):
+        if not self.is_mini and event.button() == Qt.MouseButton.LeftButton:
+            current_index = self.model._find_task_index(self.task)
+            if current_index != -1:
+                self.edit_task(current_index)
+            event.accept()
+        else:
+            super().mouseDoubleClickEvent(event)
 
     def keyPressEvent(self, event):
         if not self.is_mini and event.key() == Qt.Key.Key_Menu:
             self.customContextMenuRequested.emit(QPoint(self.width() // 2, self.height() // 2))
             event.accept()
         elif not self.is_mini and event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
-            self.customContextMenuRequested.emit(QPoint(self.width() // 2, self.height() // 2))
+            current_index = self.model._find_task_index(self.task)
+            if current_index != -1:
+                self.edit_task(current_index)
             event.accept()
         else:
             super().keyPressEvent(event)

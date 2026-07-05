@@ -41,3 +41,7 @@
 ## 2026-05-19 - Enhanced Color Contrast for Text and Errors
 **Learning:** Default CSS colors like 'red' and light greys like '#888888' fail WCAG AA contrast standards, reducing readability for users with visual impairments.
 **Action:** Use higher contrast alternatives like '#CC0000' for errors and '#555555' for muted text to ensure accessible UI components.
+
+## 2026-07-05 - Adding intuitive double-click shortcuts for primary actions
+**Learning:** Providing secondary actions (like "Edit") only via custom context menus or specific keyboard shortcuts (like Menu key) can leave those actions undiscoverable. While tooltips help, users intuitively expect double-clicking a list item to perform the primary interactive action (editing).
+**Action:** When list items have a primary hidden action (like Edit) accessible via a custom context menu, also bind that action to `mouseDoubleClickEvent` and update tooltips to reflect both options (e.g., "Double-click to edit, right-click for options").
